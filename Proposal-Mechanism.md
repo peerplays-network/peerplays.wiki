@@ -1,0 +1,1 @@
+Details about Peerplays's Unique Proposal Mechanism
