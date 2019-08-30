@@ -32,3 +32,5 @@ Specifically, the proposal-related operations require the following authorities:
 * the `proposal_delete_operation` requires the authority of the veto-giver, which must be a required authority on at least one operation of the affected proposal.
  
 Other operations have different authority requirements. 
+
+## Examples
