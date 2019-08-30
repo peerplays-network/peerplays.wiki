@@ -22,4 +22,4 @@ Alternatively, it can be deleted (which is effectively a veto on the proposal) b
 
 ### Proposal Approval
 
-A proposal is accepted when it reaches the required approvals through the `proposal_update_operation`. 
+A proposal is accepted when it reaches the required approvals through the `proposal_update_operation`. There is no specific step or operation to accept a proposal, instead authority is checked on the `proposal_update_operation`, and on successful verification, the proposed operations are applied. 
