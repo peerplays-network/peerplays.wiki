@@ -1,4 +1,4 @@
-# Details about Peerplays's Proposal Mechanism
+## Details about Peerplays's Proposal Mechanism
 
 Peerplays uses the same proposal mechanism as Graphene, with a few modifications. These modifications include:
 * Gamified Proof of Stake ([PIP](https://github.com/peerplays-network/pips/blob/master/pip-0002.md), [longer explanation](https://www.peerplays.com/peerplays-improvement-proposal-1-gamified-proof-stake-gpos/)) changes how voters are rewarded for their participation. 
@@ -6,13 +6,13 @@ Peerplays uses the same proposal mechanism as Graphene, with a few modifications
 
 There is some documentation about proposals on the BitShares documentation page, such as [this](https://dev.bitshares.works/en/master/bts_guide/tutorials/propose-transaction.html?highlight=proposal#approving-a-proposal), but it is limited to proposed transactions and not proposals in general. 
 
-## Proposal Structure
+### Proposal Structure
 
 Each proposal contains a list of operations. These operations are the way to change anything in the blockchain, including performing transfers, modifying chain parameters, creating and modifying accounts, assets, and also proposals. The full list of supported operations is in https://github.com/peerplays-network/peerplays/blob/master/libraries/chain/include/graphene/chain/protocol/operations.hpp#L55
 
 In addition to a list of operations, a proposal also has a defined review period and expiration time. 
 
-## Proposal Lifetime
+### Proposal Lifetime
 
 A proposal is created by a `proposal_create_operation`. This operation defines the review period and expiration time, as well as the list of operations proposed. 
 
@@ -20,6 +20,6 @@ The proposal is then approved by a number of `proposal_update_operation`. These 
 
 Alternatively, it can be deleted (which is effectively a veto on the proposal) by a `proposal_delete_operation`. This can be done only by accounts who are required authorities on this proposal, so the same effect would be achieved by simply not adding one's approval to the proposal. 
 
-## Proposal Approval
+### Proposal Approval
 
 A proposal is accepted when it reaches the required approvals through the `proposal_update_operation`. 
