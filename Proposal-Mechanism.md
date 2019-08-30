@@ -25,6 +25,7 @@ Alternatively, it can be deleted (which is effectively a veto on the proposal) b
 A proposal is accepted when it reaches the required approvals through the `proposal_update_operation`. There is no specific step or operation to accept a proposal, instead authority is checked on the `proposal_update_operation`, and on successful verification, the proposed operations are applied. 
 
 The list of authorities required for accepting a proposal depends entirely on the list of proposed operations. The proposal itself carries no extra authorities or requirements. Specifically, the proposal-related operations require the following authorities:
-* the `create_proposal_operation` requires only the authority of the submitter
-* the `update_proposal_operation` which adds an approval requires the authority of the approver
-* the `proposal_delete_operation` requires the authority of the veto-giver, which must be a required authority on at least one operation of the affected proposal. Other operations have different authority requirements. 
+* the `proposal_create_operation` requires only the authority of the submitter
+* the `proposal_update_operation` which adds an approval requires the authority of the approver
+* the `proposal_delete_operation` requires the authority of the veto-giver, which must be a required authority on at least one operation of the affected proposal. 
+Other operations have different authority requirements. 
