@@ -12,3 +12,10 @@ In addition to a list of operations, a proposal also has a defined review period
 
 ## Proposal Lifetime
 
+A proposal is created by a `proposal_create_operation`. This operation defines the review period and expiration time, as well as the list of operations proposed. 
+
+The proposal is then approved by a number of `proposal_update_operation`. These can add or remove active approvals, owner approvals, or key approvals. 
+
+Alternatively, it can be deleted (which is effectively a veto on the proposal) by a `proposal_delete_operation`. This can be done only by accounts who are required authorities on this proposal, so the same effect would be achieved by simply not adding one's approval to the proposal. 
+
+## Proposal Approval
