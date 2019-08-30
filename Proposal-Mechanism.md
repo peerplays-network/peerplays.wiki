@@ -21,3 +21,5 @@ The proposal is then approved by a number of `proposal_update_operation`. These 
 Alternatively, it can be deleted (which is effectively a veto on the proposal) by a `proposal_delete_operation`. This can be done only by accounts who are required authorities on this proposal, so the same effect would be achieved by simply not adding one's approval to the proposal. 
 
 ## Proposal Approval
+
+A proposal is accepted when it reaches the required approvals through the `proposal_update_operation`. 
