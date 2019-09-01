@@ -34,3 +34,11 @@ Specifically, the proposal-related operations require the following authorities:
 Other operations have different authority requirements. 
 
 ## Examples
+
+Peerplays adds many new operations related to sports and betting. Let's start by proposing one such operation. We will choose creating a new sport, because that one requires only the user, the sport name, and no other parameters. 
+
+In the code, this is represented by a `proposal_create_operation` that wraps a single `sport_create_operation`. In `cli_wallet`, this can be done as
+
+```
+TODO
+```
