@@ -42,3 +42,4 @@ In the code, this is represented by a `proposal_create_operation` that wraps a s
 ```
 TODO
 ```
+Creating a proposal in `cli_wallet` both creates the proposal (with a `proposal_create_operation`) and automatically adds an approval of the creating user (with a `proposal_update_operation`). So proposals that require only the proposer's authority are immediately accepted without having to enter further commands. 
