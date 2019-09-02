@@ -35,7 +35,9 @@ Other operations have different authority requirements.
 
 ### Fees
 
-TODO
+Fees are associated with operations, not proposals. However, the operations to create or update a proposal carry their own fees, for which the payer can be chosen when creating the operation. Each of these carry a 20 unit fee plus a price per kilobyte. 
+
+The fees for the operations inside the proposal depend on the operation. For Peerplays-related ones, like creating a sport, the fee is fixed to 1 unit (equal to `GRAPHENE_BLOCKCHAIN_PRECISION`) and is paid by the witness account. 
 
 ## Examples
 
