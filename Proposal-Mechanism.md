@@ -53,3 +53,5 @@ Approvals are added to proposals using the `approve_proposal` command, such as
 ```
 TODO
 ```
+
+Once again, there is nothing to be done for accepting the proposal. The proposal becomes accepted once there are sufficient approvals for its operation(s). Each node can verify the approvals by itself, there doesn't have to be any distributed broadcast of a proposal being accepted. Once a node verifies this, it applies the operation in its database. 
