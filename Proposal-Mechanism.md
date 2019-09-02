@@ -33,6 +33,10 @@ Specifically, the proposal-related operations require the following authorities:
  
 Other operations have different authority requirements. 
 
+### Fees
+
+TODO
+
 ## Examples
 
 ### Only owner's approval
