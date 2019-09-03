@@ -63,3 +63,4 @@ TODO
 Once again, there is nothing to be done for accepting the proposal. The proposal becomes accepted once there are sufficient approvals for its operation(s). Each node can verify the approvals by itself, there doesn't have to be any distributed broadcast of a proposal being accepted. Once a node verifies this, it applies the operation in its database. 
 
 An example of proposing a change in BitShares that has to be approved by the committee is [here](https://dev.bitshares.works/en/master/bts_guide/tutorials/committee-fee-change.html). 
+
