@@ -62,6 +62,8 @@ There are also parameters that are specific to the kind of proposal, in this cas
 
 ### Proposals requiring approval
 
+Proposals that requires other people's approval are created without broadcasting
+
 Approvals are added to proposals using the `approve_proposal` command, such as
 
 ```
