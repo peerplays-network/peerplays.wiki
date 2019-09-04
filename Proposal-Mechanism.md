@@ -33,6 +33,10 @@ Specifically, the proposal-related operations require the following authorities:
  
 Other operations have different authority requirements. 
 
+### Types of approvals
+
+There are three kinds of approvals being tracked for each operation: owner approvals, active approvals, and key approvals. Each operation can specify its required approvals of each kind separately. 
+
 ### Fees
 
 Fees are associated with operations, not proposals. However, the operations to create or update a proposal carry their own fees, for which the payer can be chosen when creating the operation. Each of these carry a 20 unit fee plus a price per kilobyte. 
