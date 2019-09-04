@@ -52,7 +52,9 @@ propose_create_sport <account_name> 2019-12-31T23:59 {"en":"football"} true
 ```
 Creating a proposal in `cli_wallet` both creates the proposal (with a `proposal_create_operation`) and automatically adds an approval of the creating user (with a `proposal_update_operation`). So proposals that require only the proposer's authority are immediately accepted without having to enter further commands. 
 
-The last parameter is `broadcast`; if it's set to `true`, the operation will be broadcast to the network. You usually want to do this only after you added all the local approvals. The `propose_create_sport` and similar methods already add your approval, so we set it to `true`. 
+The common parameters to proposal function are the name of the proposer (who also pays the fees associated with this proposal) and an expiration time. The last parameter is `broadcast`; if it's set to `true`, the operation will be broadcast to the network. You usually want to do this only after you added all the local approvals. The `propose_create_sport` and similar methods already add your approval, so we set it to `true`. 
+
+There are also parameters that are specific to the kind of proposal, in this case the name of the new sport. 
 
 ### Proposals requiring approval
 
