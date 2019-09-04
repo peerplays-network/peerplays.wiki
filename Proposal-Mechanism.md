@@ -48,19 +48,19 @@ Peerplays adds many new operations related to sports and betting. Let's start by
 In the code, this is represented by a `proposal_create_operation` that wraps a single `sport_create_operation`. In `cli_wallet`, this can be done as
 
 ```
-TODO
+propose_create_sport <account_name> 2019-12-31T23:59 {"en":"football"} true
 ```
 Creating a proposal in `cli_wallet` both creates the proposal (with a `proposal_create_operation`) and automatically adds an approval of the creating user (with a `proposal_update_operation`). So proposals that require only the proposer's authority are immediately accepted without having to enter further commands. 
+
+The last parameter is `broadcast`; if it's set to `true`, the operation will be broadcast to the network. You usually want to do this only after you added all the local approvals. The `propose_create_sport` and similar methods already add your approval, so we set it to `true`. 
 
 ### Proposals requiring approval
 
 Approvals are added to proposals using the `approve_proposal` command, such as
 
 ```
-TODO
+approve_proposal <committee_member> "1.10.1" {"active_approvals_to_add" : ["<MY-COMMITTEE-MEMBER>"]} true
 ```
 
-Once again, there is nothing to be done for accepting the proposal. The proposal becomes accepted once there are sufficient approvals for its operation(s). Each node can verify the approvals by itself, there doesn't have to be any distributed broadcast of a proposal being accepted. Once a node verifies this, it applies the operation in its database. 
-
-An example of proposing a change in BitShares that has to be approved by the committee is [here](https://dev.bitshares.works/en/master/bts_guide/tutorials/committee-fee-change.html). 
+where `"1.10.1"` is the proposal ID. Once again, there is nothing to be done for accepting the proposal. The proposal becomes accepted once there are sufficient approvals for its operation(s). Each node can verify the approvals by itself, there doesn't have to be any distributed broadcast of a proposal being accepted. Once a node verifies this, it applies the operation in its database. 
 
