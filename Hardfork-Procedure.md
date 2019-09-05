@@ -30,7 +30,7 @@ FC_ASSERT(...)
 
 This includes both code for creating/manipulating such operations and for parsing/applying them. 
 
-## Git Flow
+## Git flow
 
 Since changes requiring hardforks are by definition incompatible, they should be kept in the `hardfork` branch. While in this branch, the hardfork timestamp can still be edited, so that it always remains in the future. The main  `develop` branch is then regularly merged into the `hardfork` branch. 
 
