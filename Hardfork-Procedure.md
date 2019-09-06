@@ -25,7 +25,7 @@ After the hardfork is defined, you can use its defined timestamp to perform runt
 If the hardfork includes introducing new operations to the blockchain, all the code dealing with these operations can safely assert that the current time is later the hardfork timestamp
 
 ```
-FC_ASSERT(...)
+FC_ASSERT(db().head_block_time() >= HARDFORK_MYHF_TIME);
 ```
 
 This includes both code for creating/manipulating such operations and for parsing/applying them. 
