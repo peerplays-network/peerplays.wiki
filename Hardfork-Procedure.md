@@ -26,6 +26,15 @@ If the hardfork includes introducing new operations to the blockchain, all the c
 
 ```
 FC_ASSERT(db().head_block_time() >= HARDFORK_MYHF_TIME);
+FC_ASSERT( block_time >= HARDFORK_MYHF_TIME, "my_new_cool_operation not allowed yet!" );
+```
+
+Or you can use it in conditionals to run extra code before or after the hardfork
+
+```
+if (block_time < HARDFORK_MYHF_TIME) {
+    // do whatever
+}
 ```
 
 This includes both code for creating/manipulating such operations and for parsing/applying them. 
