@@ -142,15 +142,16 @@ If `payout_interval` is set, bump `next_payout_time` up by the interval, otherwi
 
 * After the `payout_interval`, Check alice and bob balance
 
-`unlocked >>> list_account_balances alice`
-`list_account_balances alice`
-`110000 DIV`
-`10000 SON`
+```
+unlocked >>> list_account_balances alice
+list_account_balances alice
+110000 DIV
+10000 SON
 
-`unlocked >>> list_account_balances bob`
-`list_account_balances bob`
-`110000 DIV`
-`10000 SON`
-
+unlocked >>> list_account_balances bob
+list_account_balances bob
+110000 DIV
+10000 SON
+```
 
 
