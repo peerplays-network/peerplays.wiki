@@ -110,18 +110,21 @@ If `payout_interval` is set, bump `next_payout_time` up by the interval, otherwi
 
 * Creating dividend holder asset
 
-`create_asset "1.2.18" "DIV" 2 {"max_supply" : 100000000,"market_fee_percent" : 0,"max_market_fee" : 100000000,"issuer_permissions" : 79,"flags" : 0,"core_exchange_rate" : {"base": {"amount": 1,"asset_id": "1.3.0"},"quote": {"amount": 1,"asset_id": "1.3.1"}},"whitelist_authorities" : [],"blacklist_authorities" : [],"whitelist_markets" : [],"blacklist_markets" : [],"description" : "Bitcoin with precision 8"} null true`
+```
+create_asset "1.2.18" "DIV" 2 {"max_supply" : 100000000,"market_fee_percent" : 0,"max_market_fee" : 100000000,"issuer_permissions" : 79,"flags" : 0,"core_exchange_rate" : {"base": {"amount": 1,"asset_id": "1.3.0"},"quote": {"amount": 1,"asset_id": "1.3.1"}},"whitelist_authorities" : [],"blacklist_authorities" : [],"whitelist_markets" : [],"blacklist_markets" : [],"description" : "Bitcoin with precision 8"} null true
+```
 
 * Creating test accounts
 
-`register_account alice TEST4wTNzX8aeHc6GAVA5jiGyqCogJKMVQx1tvdApLd8DuCQzu78Nu TEST4wTNzX8aeHc6GAVA5jiGyqCogJKMVQx1tvdApLd8DuCQzu78Nu nathan nathan 0 true`
+```
+register_account alice TEST4wTNzX8aeHc6GAVA5jiGyqCogJKMVQx1tvdApLd8DuCQzu78Nu TEST4wTNzX8aeHc6GAVA5jiGyqCogJKMVQx1tvdApLd8DuCQzu78Nu nathan nathan 0 true
 
-`register_account bob TEST87KjxXYV1ay99VjvxmooYNLqReRtUX5Jt9DR9dPtSrLH9xRUih TEST87KjxXYV1ay99VjvxmooYNLqReRtUX5Jt9DR9dPtSrLH9xRUih nathan nathan 0 true`
-
+register_account bob TEST87KjxXYV1ay99VjvxmooYNLqReRtUX5Jt9DR9dPtSrLH9xRUih TEST87KjxXYV1ay99VjvxmooYNLqReRtUX5Jt9DR9dPtSrLH9xRUih nathan nathan 0 true
+```
 * Creating test asset
-
-`create_asset "1.2.18" "SON" 2 {"max_supply" : 100000000,"market_fee_percent" : 0,"max_market_fee" : 100000000,"issuer_permissions" : 79,"flags" : 0,"core_exchange_rate" : {"base": {"amount": 1,"asset_id": "1.3.0"},"quote": {"amount": 1,"asset_id": "1.3.1"}},"whitelist_authorities" : [],"blacklist_authorities" : [],"whitelist_markets" : [],"blacklist_markets" : [],"description" : "Bitcoin with precision 8"} null true`
-
+```
+create_asset "1.2.18" "SON" 2 {"max_supply" : 100000000,"market_fee_percent" : 0,"max_market_fee" : 100000000,"issuer_permissions" : 79,"flags" : 0,"core_exchange_rate" : {"base": {"amount": 1,"asset_id": "1.3.0"},"quote": {"amount": 1,"asset_id": "1.3.1"}},"whitelist_authorities" : [],"blacklist_authorities" : [],"whitelist_markets" : [],"blacklist_markets" : [],"description" : "Bitcoin with precision 8"} null true
+```
 * Funding asset fee pool
 
 `fund_asset_fee_pool nathan SON 500 true`
@@ -131,11 +134,10 @@ If `payout_interval` is set, bump `next_payout_time` up by the interval, otherwi
 `update_dividend_asset DIV {"next_payout_time": "2019-09-24T07:30:55", "payout_interval": 3600 } true`
 
 * Issue alice and bob each 100 DIV then deposit 200 SON in the distribution account, and see that they each are credited 100 SON
-
-`issue_asset alice 100000 DIV "" true`
-
-`issue_asset bob 100000 DIV "" true`
-
+```
+issue_asset alice 100000 DIV "" true
+issue_asset bob 100000 DIV "" true
+```
 * Issuing 300 SON to the dividend account
 
 `issue_asset div-dividend-distribution 20000 DIV "" true`
