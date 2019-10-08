@@ -41,6 +41,19 @@ This includes both code for creating/manipulating such operations and for parsin
 
 ## Git flow
 
-Since changes requiring hardforks are by definition incompatible, they should be kept in the `hardfork` branch. While in this branch, the hardfork timestamp can still be edited, so that it always remains in the future. The main  `develop` branch is then regularly merged into the `hardfork` branch. 
+Since changes requiring hardforks are by definition incompatible, they should be kept in the `hardfork/hf-<hf_number>` branch. While in this branch, the hardfork timestamp can still be edited, so that it always remains in the future. The main  `develop` branch is then regularly merged into the `hardfork/hf-<hf_number>` branch. For hardfork related changes, Contributors can create new branch `feature/<Jira-ID>` from specific `hardfork/hf-<hf_number>`. Once the development is done, contributors can raise PR to merge their changes back to `hardfork/hf-<hf_number>`. We can handle multiple hardforks in parallel this way.
 
-If there are any pending hardforks, a release branch is made from the `hardfork` branch. It follows the normal rules for release branches, including merging back into both `develop` and `hardfork` once the release it made. Special care must be taken to keep the hardfork timestamp far enough in the future for the release. 
+**QA Deployment of hardfork:**
+* Validate all required PRs are merged into `hardfork/hf-<hf_number>`
+* Rebase `hardfork/hf-<hf_number>` onto `develop` and push the changes to github
+* Ensure CI is passed
+* Deploy binaries into QA environment
+
+Once the `hardfork/hf-<hf_number>` is QA verified, Special care must be taken to keep the hardfork timestamp far enough in the future for the release. Merge `hardfork/hf-<hf_number>` into `master`. A release Tag is made from the `master` branch. It follows the normal rules for release, including merging back into both `develop` and `hardfork/hf-<hf_number>` once the release it made.  
+
+## Hardfork release checklist
+* Merge `hardfork/hf-<hf_number>` into `master`
+* Ensure CI is passed.
+* Goto [release](https://github.com/peerplays-network/peerplays/releases) tab and create new release.
+* Add release note and upload all required binaries.
+
