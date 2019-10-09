@@ -56,4 +56,5 @@ Once the `hardfork/hf-<hf_number>` is QA verified, Special care must be taken to
 * Ensure CI is passed.
 * Goto [release](https://github.com/peerplays-network/peerplays/releases) tab and create new release.
 * Add release note and upload all required binaries.
+* Delete `hardfork/hf-<hf_number>` branch
 
