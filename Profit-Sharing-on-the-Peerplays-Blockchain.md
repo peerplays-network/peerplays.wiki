@@ -138,9 +138,9 @@ create_asset "1.2.18" "SON" 2 {"max_supply" : 100000000,"market_fee_percent" : 0
 issue_asset alice 100000 DIV "" true
 issue_asset bob 100000 DIV "" true
 ```
-* Issuing 300 SON to the dividend account
+* Issuing 200 SON to the dividend account
 
-`issue_asset div-dividend-distribution 20000 DIV "" true`
+`issue_asset div-dividend-distribution 20000 SON "" true`
 
 * After the `payout_interval`, Check alice and bob balance
 
