@@ -106,6 +106,9 @@ Walk through all scheduled payouts. Increase the dividend-asset holder’s balan
 
 If `payout_interval` is set, bump `next_payout_time` up by the interval, otherwise clear `next_payout_time`
 
+### GPOS Change
+Schedules payouts from a dividend distribution account to the current holders of the dividend-paying asset. This takes any deposits made to the dividend distribution account since the last time it was called, and distributes them to the current owners of the dividend-paying asset according to vesting balances and vote participation and not the amount they own.
+
 ### EXAMPLE CLI COMMANDS
 
 * Creating dividend holder asset
@@ -135,25 +138,52 @@ create_asset "1.2.18" "SON" 2 {"max_supply" : 100000000,"market_fee_percent" : 0
 
 * Issue alice and bob each 100 DIV then deposit 200 SON in the distribution account, and see that they each are credited 100 SON
 ```
-issue_asset alice 100000 DIV "" true
-issue_asset bob 100000 DIV "" true
+issue_asset alice 100 DIV "" true
+issue_asset bob 100 DIV "" true
 ```
 * Issuing 200 SON to the dividend account
 
-`issue_asset div-dividend-distribution 20000 SON "" true`
+`issue_asset div-dividend-distribution 200 SON "" true`
 
 * After the `payout_interval`, Check alice and bob balance
 
 ```
 unlocked >>> list_account_balances alice
 list_account_balances alice
-110000 DIV
-10000 SON
+100 DIV
+100 SON
 
 unlocked >>> list_account_balances bob
 list_account_balances bob
-110000 DIV
-10000 SON
+100 DIV
+100 SON
 ```
 
+##### For GPOS
+If the blockchain is advance to GPOS time then alice and bob won't get `100 SON` until they vest `100 DIV` and participate in voting. So following are the additional `cli_wallet` commands for GPOS
 
+```
+create_vesting_balance alice 100 DIV true true
+create_vesting_balance bob 100 DIV true true
+```
+
+Vote to any witness
+
+```
+vote_for_witness alice init1 true true
+vote_for_witness bob init1 true true
+```
+
+* After the `payout_interval`, Check alice and bob balance
+
+```
+unlocked >>> list_account_balances alice
+list_account_balances alice
+100 DIV
+100 SON
+
+unlocked >>> list_account_balances bob
+list_account_balances bob
+100 DIV
+100 SON
+```
