@@ -160,11 +160,11 @@ list_account_balances bob
 ```
 
 ##### For GPOS
-If the blockchain is advance to GPOS time then alice and bob won't get `100 SON` until they vest `100 DIV` and participate in voting. So following are the additional `cli_wallet` commands for GPOS
+If the blockchain is advance to GPOS time then alice and bob won't get `100 SON` until they vest 100 Core token and participate in voting. So following are the additional `cli_wallet` commands for GPOS
 
 ```
-create_vesting_balance alice 100 DIV true true
-create_vesting_balance bob 100 DIV true true
+create_vesting_balance alice 100 PPY true true
+create_vesting_balance bob 100 PPY true true
 ```
 
 Vote to any witness
@@ -174,16 +174,18 @@ vote_for_witness alice init1 true true
 vote_for_witness bob init1 true true
 ```
 
+* Issuing 200 SON to the default dividend account
+
+`issue_asset default-dividend-distribution 200 SON "" true`
+
 * After the `payout_interval`, Check alice and bob balance
 
 ```
 unlocked >>> list_account_balances alice
 list_account_balances alice
-100 DIV
 100 SON
 
 unlocked >>> list_account_balances bob
 list_account_balances bob
-100 DIV
 100 SON
 ```
