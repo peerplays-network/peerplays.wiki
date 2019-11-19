@@ -45,7 +45,7 @@ Since changes requiring hardforks are by definition incompatible, they should be
 
 **QA Deployment of hardfork:**
 * Validate all required PRs are merged into `hardfork/hf-<hf_number>`
-* Change `GRAPHENE_SYMBOL` and `GRAPHENE_ADDRESS_PREFIX` value as "PPY" in file `libraries/chain/include/graphene/chain/config.hpp`
+* Set `GRAPHENE_SYMBOL` and `GRAPHENE_ADDRESS_PREFIX` value as "PPY" in file `libraries/chain/include/graphene/chain/config.hpp`
 * Rebase `hardfork/hf-<hf_number>` onto `develop` and push the changes to github
 * Ensure CI is passed
 * Deploy binaries into QA environment
